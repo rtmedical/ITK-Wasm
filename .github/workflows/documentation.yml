@@ -19,7 +19,7 @@ concurrency:
 
 jobs:
   build-main-documentation:
-    runs-on: ubuntu-22.04
+    runs-on: ci-lab
 
     steps:
     - uses: actions/checkout@v4
@@ -47,7 +47,7 @@ jobs:
         path: docs/_build/html
 
   build-package-documentation:
-    runs-on: ubuntu-22.04
+    runs-on: ci-lab
 
     steps:
     - uses: actions/checkout@v4
@@ -120,7 +120,7 @@ jobs:
 
   consolidate-documentation:
     needs: [build-main-documentation, build-package-documentation]
-    runs-on: ubuntu-22.04
+    runs-on: ci-lab
 
     steps:
     - name: Download main documentation
@@ -143,9 +143,7 @@ jobs:
 
   deploy-gh-pages:
     needs: consolidate-documentation
-    runs-on: ubuntu-22.04
-
-    # Grant GITHUB_TOKEN the permissions required to make a Pages deployment
+    runs-on: ci-lab
     permissions:
       contents: read
       pages: write      # to deploy to Pages
