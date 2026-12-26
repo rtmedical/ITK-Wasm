@@ -17,7 +17,7 @@ env:
 
 jobs:
   itkwasm-node-js:
-    runs-on: ubuntu-22.04
+    runs-on: ci-lab
     strategy:
       max-parallel: 3
       matrix:
