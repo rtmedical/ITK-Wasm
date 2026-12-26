@@ -23,7 +23,7 @@ jobs:
     strategy:
       max-parallel: 5
       matrix:
-        os: [ubuntu-22.04, windows-2022, macos-14]
+        os: [ci-lab]
         python-minor-version: [11, 12]
         package: [compress-stringify, compare-images, dicom, mesh-io, image-io, downsample]
 
