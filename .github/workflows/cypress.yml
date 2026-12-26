@@ -16,7 +16,7 @@ jobs:
 
   test-cypress:
     name: browser tests
-    runs-on: ubuntu-22.04
+    runs-on: ci-lab
     strategy:
       max-parallel: 3
       matrix:
@@ -95,7 +95,7 @@ jobs:
 
   test-itk-wasm-cypress:
     name: itk-wasm browser tests
-    runs-on: ubuntu-22.04
+    runs-on: ci-lab
 
     steps:
       - name: Checkout
