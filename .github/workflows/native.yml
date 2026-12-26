@@ -12,7 +12,7 @@ on:
 
 jobs:
   native-build-test-workflow:
-    runs-on: ubuntu-22.04
+    runs-on: ci-lab
 
     steps:
       - uses: actions/checkout@v4
